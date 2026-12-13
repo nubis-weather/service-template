@@ -17,7 +17,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w \
     -X github.com/stefanprodan/podinfo/pkg/version.REVISION=${REVISION}" \
     -o /usr/local/bin/app ./cmd/podinfo
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app && apk --no-cache add ca-certificates
 COPY --from=builder /src/LICENSE /usr/share/licenses/podinfo/LICENSE
 COPY --from=builder /usr/local/bin/app /usr/local/bin/app
