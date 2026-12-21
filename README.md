@@ -82,10 +82,6 @@ cosign verify \
   "ghcr.io/nubis-weather/${repo}:1.2.3"
 ```
 
-Releases tagged by hand before the `Release` workflow ran on `main` are signed
-as `release.yaml` on their tag: verify them with
-`release\.yaml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$` in the identity instead.
-
 ## Dependencies
 
 Dependabot opens one pull request on the 1st and the 15th of each month with
