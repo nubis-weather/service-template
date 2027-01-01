@@ -18,7 +18,9 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldfl
     -o /usr/local/bin/app .
 
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
-RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app && apk --no-cache add ca-certificates
+RUN apk upgrade --no-cache \
+ && addgroup -S -g 10001 app && adduser -S -u 10001 -G app app \
+ && apk --no-cache add ca-certificates
 COPY LICENSE /usr/share/licenses/podinfo/LICENSE
 COPY --from=builder /usr/local/bin/app /usr/local/bin/app
 USER 10001:10001
